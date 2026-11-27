@@ -146,6 +146,79 @@ input.t,select{height:46px;font:16px Barlow,sans-serif;padding:0 12px;border:1px
  .side.r{flex-direction:column;align-items:flex-end;text-align:right}
  th,td{padding:8px 5px}
 }
+/* participant display window (second monitor) */
+.tvbtn{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:600 14px Barlow,sans-serif;border-radius:99px;padding:6px 14px;min-height:36px;cursor:pointer;white-space:nowrap}
+.tvbtn:hover{background:rgba(255,255,255,.1)}
+.headr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#tv{display:none}
+body.tv{background:var(--char);overflow:auto}
+body.tv>header.top,body.tv>nav,body.tv>main{display:none}
+body.tv #tv{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:1.8vh;min-height:100vh;padding:2vh 2.4vw;color:#f7ece0;font-size:clamp(12px,min(1.02vw,1.62vh),26px);background:linear-gradient(115deg,var(--char) 0 62%,#241812 62% 74%,var(--char) 74%)}
+#tv h2{font:italic 700 1.55em/1.1 "Barlow Condensed",sans-serif;margin:0;color:#fff;text-transform:uppercase;letter-spacing:.01em}
+#tv h2 small{font:500 .62em Barlow,sans-serif;text-transform:none;color:#f59a3c;margin-left:.6em;font-style:normal;letter-spacing:0}
+.tvh{display:flex;align-items:center;justify-content:space-between;gap:2vw;border-bottom:.3em solid var(--court);padding-bottom:1.6vh}
+.tvh .brand{gap:1.2vw}
+.tvh .logo{width:5.2em;mix-blend-mode:lighten}
+.tvh .org-by{margin:0;color:#f59a3c;font-size:1em}
+.tvh .org-by b{color:#fff}
+.tvh h1{font-size:2.9em}
+.tvh h1::after{height:.16em;margin-top:.12em}
+.tvclock{text-align:right}
+.tvclock .num{display:block;font:italic 800 2.6em/1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#fff;font-variant-numeric:tabular-nums}
+.tvclock span{color:#e9d6c3;font-size:1.05em}
+.tvctl{position:fixed;top:8px;right:8px;display:flex;gap:6px;opacity:.15;transition:opacity .2s}
+.tvctl:hover,.tvctl:focus-within{opacity:1}
+.tvsec{display:grid;gap:1.2vh;align-content:start}
+.tvcourts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1vw}
+.tvc{display:grid;gap:.7em;align-content:start;background:rgba(255,255,255,.06);border-radius:12px;padding:1em 1.1em 1.1em;box-shadow:inset .25em 0 0 var(--court)}
+.tvc .cn{display:flex;justify-content:space-between;align-items:center;gap:.5em;font:700 1.15em "Barlow Condensed",sans-serif;color:#f59a3c;text-transform:uppercase;letter-spacing:.02em}
+.tag{font:700 .68em Barlow,sans-serif;letter-spacing:.04em;padding:.2em .6em;border-radius:99px;background:rgba(255,255,255,.12);color:#e9d6c3}
+.tag.live{background:var(--court);color:#fff}
+.tag.fin{background:var(--ball);color:#2b1608}
+.tvc .sd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.6em}
+.tvc .tm{font:700 1.6em/1.08 "Barlow Condensed",sans-serif;color:#fff;overflow-wrap:anywhere}
+.tvc .cd{display:block;font:500 .78em Barlow,sans-serif;color:#bca692}
+.tvc .sc{font:800 2.5em/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:#fff;min-width:1.2em;text-align:right}
+.tvc.done .sd:not(.w) .tm,.tvc.done .sd:not(.w) .sc{color:#8f7d6e}
+.tvc .sd.w .sc,.tvc .sd.w .tm{color:var(--ball)}
+.tvc.open{background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);color:#8f7d6e;place-content:center;text-align:center;min-height:8em}
+.tvrow{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:2vw;min-height:0}
+.tvbox{background:rgba(255,255,255,.04);border-radius:12px;padding:.9em 1.1em;display:grid;gap:.6em;align-content:start}
+.nx{display:grid;gap:.45em}
+.nx .r{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto minmax(0,1fr);gap:.7em;align-items:center;padding:.5em .7em;border-radius:8px;background:rgba(255,255,255,.06)}
+.nx .r .ct{font:700 1em "Barlow Condensed",sans-serif;color:#f59a3c;text-transform:uppercase}
+.nx .r b{font:700 1.3em/1.1 "Barlow Condensed",sans-serif;color:#fff;overflow-wrap:anywhere}
+.nx .r b:last-child{text-align:right}
+.nx .r i{color:#8f7d6e;font-style:normal}
+.nx .r.open{color:#8f7d6e;grid-template-columns:4.6em 1fr}
+.nx .r.tbd b{color:#bca692;font-family:Barlow,sans-serif;font-weight:600;font-size:1em}
+.alert{background:color-mix(in srgb,var(--ball) 14%,transparent);border-left:.25em solid var(--ball);border-radius:6px;padding:.55em .8em;color:#f7ece0;font-size:.95em}
+.alert b{color:var(--ball)}
+.tvtb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tvtb th,.tvtb td{padding:.3em .4em;border-bottom:1px solid rgba(255,255,255,.09);text-align:right;white-space:nowrap}
+.tvtb th{font:600 .82em Barlow,sans-serif;color:#bca692;background:none;font-style:normal}
+.tvtb th:nth-child(2),.tvtb td:nth-child(2){text-align:left;white-space:normal;width:auto}
+.tvtb th:first-child,.tvtb td:first-child{text-align:left;width:1.8em}
+.tvtb td{font-size:1.05em}
+.tvtb td.rk{font:800 1.35em "Barlow Condensed",sans-serif;color:#bca692}
+.tvtb td b{font:700 1.2em/1.1 "Barlow Condensed",sans-serif;color:#fff}
+.tvtb td small{display:inline;color:#8f7d6e;font-size:.75em;margin-left:.5em}
+.tvtb tr.q td.rk{color:var(--ball)}
+.tvtb tr.q td:nth-child(2) b::after{content:"PLAYOFF SPOT";font:700 .5em Barlow,sans-serif;background:var(--ball);color:#2b1608;border-radius:4px;padding:.15em .5em;margin-left:.6em;vertical-align:.25em}
+.tvtb .tie{color:#ff9a7a;font-size:.72em;display:block}
+.tvtb td.pts{font-weight:700;color:#fff}
+.tvnote{color:#bca692;font-size:.82em;margin:0}
+.tvfoot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2vw;border-top:1px solid rgba(255,255,255,.12);padding-top:1.4vh}
+.tvfoot h3{font:italic 700 1.05em "Barlow Condensed",sans-serif;text-transform:uppercase;color:#f59a3c;margin:0 0 .3em}
+.tvfoot p,.tvfoot ul{margin:0;color:#e9d6c3;font-size:.92em}
+.tvfoot ul{list-style:none;padding:0;display:grid;gap:.2em}
+.tvfoot li b{color:#fff}
+.champ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2vw}
+.champ div{background:rgba(255,255,255,.06);border-radius:12px;padding:1.2em;text-align:center}
+.champ div:first-child{background:var(--ball);color:#2b1608}
+.champ span{font:600 .9em Barlow,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.champ b{display:block;font:800 2.2em/1.1 "Barlow Condensed",sans-serif;margin-top:.2em}
+@media (max-width:1100px){.tvcourts{grid-template-columns:repeat(3,minmax(0,1fr))}.tvrow,.tvfoot{grid-template-columns:1fr}body.tv #tv{font-size:15px}}
 @media (prefers-reduced-motion:no-preference){.court{transition:transform .15s}.court:not(.open):hover{transform:translateY(-2px)}}
 </style>
 </head>
@@ -154,14 +227,14 @@ input.t,select{height:46px;font:16px Barlow,sans-serif;padding:0 12px;border:1px
  <div class="wrap">
   <div class="head">
    <div class="brand"><img class="logo" src="logo.png" width="480" height="480" alt="Dinkin Park Pickleball Club logo"><div><p class="org-by">Organized by <b>Dinkin Park Pickleball Club</b></p><h1 id="evt">Pickleball tally board</h1><p id="fmt">2 brackets of 7 · single round robin · 5 courts · 11 points, win by 2</p></div></div>
-   <span class="pill" id="sync"><i></i><span>Connecting…</span></span>
+   <div class="headr"><button class="tvbtn" id="b-tv" type="button">Open display screen ↗</button><span class="pill" id="sync"><i></i><span>Connecting…</span></span></div>
   </div>
   <div class="nowh"><h3 id="nowt">On court now</h3><span id="prog"></span></div>
   <div class="courts" id="courts"></div>
  </div>
 </header>
 <nav><div class="wrap" id="nav">
- <a href="#schedule">Schedule</a><a href="#standings">Standings</a><a href="#playoffs">Playoffs</a><a href="#teams">Teams</a><a href="#rules">Rules &amp; setup</a>
+ <a href="#schedule">Schedule</a><a href="#standings">Standings</a><a href="#playoffs">Playoffs</a><a href="#teams">Teams</a><a href="#rules">Rules &amp; setup</a><a href="#display">Display screen</a>
 </div></nav>
 <main class="wrap">
  <section id="v-schedule">
@@ -193,6 +266,7 @@ input.t,select{height:46px;font:16px Barlow,sans-serif;padding:0 12px;border:1px
      <li><b>Tie-breakers:</b> head-to-head, then point differential, then total points scored, then a one-game tie-breaker to 7.</li>
      <li><b>Rest:</b> allow 5 minutes if a pairing finishes one wave and is due on court in the next.</li>
      <li><b>Playoffs:</b> A#1 vs B#2 and B#1 vs A#2, then the final and a 3rd place match.</li>
+     <li id="r-po"></li>
     </ul>
    </div>
    <div>
@@ -202,6 +276,8 @@ input.t,select{height:46px;font:16px Barlow,sans-serif;padding:0 12px;border:1px
      <label for="f-start">First serve <span>Clock time of wave 1. Leave empty to show times from 0:00.</span><input class="t" id="f-start" type="time"></label>
      <label for="f-cap">Hard cap <span>Score at which the game ends even without a 2-point lead.</span>
       <select id="f-cap"><option value="0">No cap (win by 2)</option><option value="13">Cap at 13</option><option value="15">Cap at 15</option></select></label>
+     <label for="f-po">Playoff scoring <span>Semifinals, final and 3rd place match. Set this before the playoffs start: changing it later hides playoff scores that no longer fit the rule.</span>
+      <select id="f-po"><option value="2">To 11, win by 2 (same as round robin)</option><option value="11">First to 11 wins (no win by 2)</option></select></label>
      <div class="bar"><button class="btn" id="b-copy" type="button">Copy results (CSV)</button><span class="ok" id="copied"></span></div>
      <div class="bar org"><button class="btn ghost" id="b-clear" type="button">Clear all scores</button></div>
      <p class="note" id="setnote" hidden>Only the organizer can change the setup and team names.</p>
@@ -210,6 +286,24 @@ input.t,select{height:46px;font:16px Barlow,sans-serif;padding:0 12px;border:1px
   </div>
  </section>
 </main>
+<div id="tv" aria-live="polite">
+ <div class="tvctl"><button class="tvbtn" id="b-fs" type="button">Full screen</button><button class="tvbtn" id="b-exit" type="button">Exit display</button></div>
+ <header class="tvh">
+  <div class="brand"><img class="logo" src="logo.png" width="480" height="480" alt="Dinkin Park Pickleball Club logo"><div><p class="org-by">Organized by <b>Dinkin Park Pickleball Club</b></p><h1 id="tv-evt">Pickleball tournament</h1></div></div>
+  <div class="tvclock"><span class="num" id="tv-clock"></span><span id="tv-prog"></span></div>
+ </header>
+ <section class="tvsec"><h2 id="tv-nowt">On court now</h2><div id="tv-now"></div></section>
+ <div class="tvrow">
+  <section class="tvbox"><h2 id="tv-nextt">Up next</h2><div class="nx" id="tv-next"></div><div id="tv-alert"></div></section>
+  <section class="tvbox" id="tv-A"></section>
+  <section class="tvbox" id="tv-B"></section>
+ </div>
+ <footer class="tvfoot">
+  <div><h3>Latest results</h3><ul id="tv-last"></ul></div>
+  <div><h3 id="tv-restt">Resting this wave</h3><p id="tv-rest"></p></div>
+  <div><h3>How it works</h3><p id="tv-rules"></p></div>
+ </footer>
+</div>
 <script>
 {
 const WAVES=[["A2-A7","A3-A6","A4-A5","B2-B7","B3-B6"],["B4-B5","A1-A7","A2-A5","A3-A4","B1-B7"],["B2-B5","B3-B4","A1-A6","A7-A5","A2-A3"],["B1-B6","B7-B5","B2-B3","A1-A5","A6-A4"],["A7-A3","B1-B5","B6-B4","B7-B3","A1-A4"],["A5-A3","A6-A2","B1-B4","B5-B3","B6-B2"],["A1-A3","A4-A2","A6-A7","B1-B3","B4-B2"],["B6-B7","A1-A2","A4-A7","A5-A6","B1-B2"],["B4-B7","B5-B6"]];
@@ -217,7 +311,7 @@ const CODES={A:[1,2,3,4,5,6,7].map(n=>"A"+n),B:[1,2,3,4,5,6,7].map(n=>"B"+n)};
 const RR=[];WAVES.forEach((w,i)=>w.forEach((id,c)=>{const [t1,t2]=id.split("-");RR.push({id,w:i,c:c+1,t1,t2,br:id[0]})}));
 const PO=[{id:"SF1",w:9,c:1,label:"Semifinal 1",t:140,d:15},{id:"SF2",w:9,c:2,label:"Semifinal 2",t:140,d:15},{id:"FINAL",w:10,c:1,label:"Championship final",t:155,d:20},{id:"THIRD",w:10,c:2,label:"3rd place match",t:155,d:20}];
 const LS="pb-tally-v1";
-let S={names:{},scores:{},set:{event:"",start:"",cap:0}};
+let S={names:{},scores:{},set:{event:"",start:"",cap:0,po:"2"}};
 const drafts={};let db=null,mode="local",ro=false,org=true,court=0,clearArm=0;
 try{const v=JSON.parse(localStorage.getItem(LS)||"null");if(v&&typeof v==="object")S={names:v.names||{},scores:v.scores||{},set:Object.assign(S.set,v.set||{})}}catch(e){}
 const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
@@ -226,11 +320,14 @@ const $=id=>document.getElementById(id);
 const nm=c=>c?(S.names[c]||""):"";
 const lab=c=>nm(c)||c;
 const cap=()=>+S.set.cap||0;
-function check(a,b){
+const isPO=id=>PO.some(p=>p.id===id);
+const po11=()=>S.set.po==="11";
+function check(a,b,id){
  if(a===""||b==="")return "Enter both scores";
  a=+a;b=+b;if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0)return "Scores are whole numbers";
  if(a===b)return "A game can't end tied";
  const w=Math.max(a,b),l=Math.min(a,b),k=cap();
+ if(id&&isPO(id)&&po11())return w===11?"":"Playoffs are first to 11: the winner's score is 11";
  if(k&&w>k)return "Cap is "+k+": the winner can't pass "+k;
  if(k&&w===k)return "";
  if(w<11)return "Winner needs at least 11";
@@ -238,7 +335,7 @@ function check(a,b){
  if(w>11&&w-l!==2)return "Past 11 the game ends at a 2-point lead";
  return "";
 }
-const sc=id=>{const v=S.scores[id];return v&&!check(v.a,v.b)?v:null};
+const sc=id=>{const v=S.scores[id];return v&&!check(v.a,v.b,id)?v:null};
 function fmt(min){
  const st=S.set.start;
  if(/^\d\d:\d\d$/.test(st||"")){let t=+st.slice(0,2)*60+ +st.slice(3)+min;t%=1440;const h=Math.floor(t/60),m=t%60;return (h%12||12)+":"+String(m).padStart(2,"0")+(h<12?" am":" pm")}
@@ -275,7 +372,7 @@ function side(t,score,win,r,id,s,dis){
 }
 function row(id,label,t1,t2){
  const v=sc(id),d=drafts[id],dis=ro||!t1.code||!t2.code;
- const msg=d?check(d.a,d.b):"";
+ const msg=d?check(d.a,d.b,id):"";
  const btn=dis?"":d?`<button class="btn" data-save="${id}" type="button"${msg?" disabled":""}>Save</button>`:v?`<button class="btn ghost" data-clear="${id}" type="button">Clear</button>`:`<button class="btn" type="button" disabled>Save</button>`;
  return `<div class="m${v&&!d?" saved":""}" id="m-${id}"><span class="ct">${esc(label)}</span>${side(t1,v&&v.a,v&&!d&&v.a>v.b,0,id,"a",dis)}<span class="vs">–</span>${side(t2,v&&v.b,v&&!d&&v.b>v.a,1,id,"b",dis)}<span class="act">${btn}</span><p class="msg">${d&&(d.a!==""&&d.b!=="")?esc(msg):""}</p></div>`;
 }
@@ -329,24 +426,86 @@ function renderTeams(){
  $("teams").innerHTML=["A","B"].map(br=>`<div><h3 style="margin-bottom:10px">Bracket ${br}</h3><div class="teams">${CODES[br].map(c=>`<label for="n-${c}">${c}<input class="t" id="n-${c}" data-name="${c}" maxlength="60" placeholder="Player 1 / Player 2" value="${esc(nm(c))}"${ro||!org?" disabled":""}></label>`).join("")}</div></div>`).join("");
 }
 function renderSet(){
- ["f-event","f-start","f-cap"].forEach(i=>$(i).disabled=!org||ro);document.querySelectorAll(".org").forEach(e=>e.hidden=!org);$("setnote").hidden=org;
+ ["f-event","f-start","f-cap","f-po"].forEach(i=>$(i).disabled=!org||ro);document.querySelectorAll(".org").forEach(e=>e.hidden=!org);$("setnote").hidden=org;
  $("teamnote").textContent=org?"Enter the registered players for each pairing before play starts. Names save when you leave the field and appear on every court, schedule row and standings line.":"Team names are entered by the organizer.";
  if(document.activeElement?.id!=="f-event")$("f-event").value=S.set.event||"";
- $("f-start").value=S.set.start||"";$("f-cap").value=String(cap());
+ $("f-start").value=S.set.start||"";$("f-cap").value=String(cap());$("f-po").value=po11()?"11":"2";
+ $("r-po").innerHTML=po11()?"<b>Playoff games:</b> first to 11 wins. No win by 2: 11–10 ends the game.":"<b>Playoff games:</b> to 11, win by 2, same as the round robin.";
  $("evt").textContent=S.set.event||"Pickleball tally board";
- $("fmt").textContent="2 brackets of 7 · single round robin · 5 courts · 11 points, win by 2"+(cap()?" (cap "+cap()+")":"");
+ $("fmt").textContent="2 brackets of 7 · single round robin · 5 courts · 11 points, win by 2"+(cap()?" (cap "+cap()+")":"")+(po11()?" · playoffs first to 11":"");
+}
+function tvCard(id,label,t1,t2){
+ if(!id)return `<div class="tvc open">${esc(label)}<br>Open for warm-up</div>`;
+ const v=sc(id),ready=t1.code&&t2.code;
+ const tag=v?`<span class="tag fin">FINAL</span>`:ready?`<span class="tag live">PLAYING</span>`:`<span class="tag">WAITING</span>`;
+ const sd=(t,s,w)=>`<div class="sd${w?" w":""}"><span class="tm">${esc(t.code?lab(t.code):t.hint)}${t.code&&nm(t.code)?`<span class="cd">${esc(t.code)}</span>`:""}</span><span class="sc">${s??""}</span></div>`;
+ return `<div class="tvc${v?" done":""}"><span class="cn">${esc(label)}${tag}</span>${sd(t1,v&&v.a,v&&v.a>v.b)}${sd(t2,v&&v.b,v&&v.b>v.a)}</div>`;
+}
+function nxRow(label,t1,t2){
+ if(!t1)return `<div class="r open"><span class="ct">${esc(label)}</span><span>Open</span></div>`;
+ const n=t=>esc(t.code?lab(t.code):t.hint);
+ return `<div class="r${t1.code&&t2.code?"":" tbd"}"><span class="ct">${esc(label)}</span><b>${n(t1)}</b><i>vs</i><b>${n(t2)}</b></div>`;
+}
+function tvTable(br){
+ const T=table(br);
+ return `<h2>Bracket ${br}<small>${T.played} of 21 played</small></h2><table class="tvtb"><thead><tr><th>#</th><th>Team</th><th>W–L</th><th>Pts</th><th>Diff</th></tr></thead><tbody>${T.rows.map((x,i)=>`<tr class="${i<2&&x.gp?"q":""}"><td class="rk">${i+1}</td><td><b>${esc(lab(x.code))}</b>${nm(x.code)?`<small>${esc(x.code)}</small>`:""}${x.tie?`<span class="tie">Tied: tie-breaker to 7</span>`:""}</td><td>${x.w}–${x.l}</td><td class="pts">${x.pts}</td><td>${x.diff>0?"+":""}${x.diff}</td></tr>`).join("")}</tbody></table><p class="tvnote">${T.done?"Bracket complete.":"Top 2 go to the playoffs."}</p>`;
+}
+function renderTV(){
+ if(!document.body.classList.contains("tv"))return;
+ const i=nowWave(),P=poTeams(),done=RR.filter(m=>sc(m.id)).length;
+ $("tv-evt").textContent=S.set.event||"Pickleball tournament";
+ let nowT,nowH,nextT,nextH="",alert="",restT="Resting this wave",rest="";
+ const poStage=!(sc("SF1")&&sc("SF2"))?9:!(sc("FINAL")&&sc("THIRD"))?10:11;
+ if(i>=0){
+  nowT=`On court now<small>Wave ${i+1} of 9</small>`;
+  nowH=`<div class="tvcourts">${[0,1,2,3,4].map(c=>{const id=WAVES[i][c];if(!id)return tvCard(null,"Court "+(c+1));const [a,b]=id.split("-");return tvCard(id,"Court "+(c+1),{code:a},{code:b})}).join("")}</div>`;
+  if(i<8){
+   nextT=`Up next<small>Wave ${i+2}</small>`;
+   nextH=[0,1,2,3,4].map(c=>{const id=WAVES[i+1][c];if(!id)return nxRow("Court "+(c+1));const [a,b]=id.split("-");return nxRow("Court "+(c+1),{code:a},{code:b})}).join("");
+   const on=new Set(WAVES[i].filter(id=>!sc(id)).flatMap(id=>id.split("-"))),again=WAVES[i+1].flatMap(id=>id.split("-")).filter(c=>on.has(c));
+   if(again.length)alert=`<p class="alert"><b>Back to back:</b> ${esc(again.map(lab).join(", "))} play again right after this game. Report to your next court when you finish.</p>`;
+  }else{
+   nextT=`Up next<small>Semifinals</small>`;
+   nextH=nxRow("Court 1",...P.SF1)+nxRow("Court 2",...P.SF2);
+  }
+  const playing=new Set(WAVES[i].flatMap(id=>id.split("-")));
+  rest=esc([...CODES.A,...CODES.B].filter(c=>!playing.has(c)).map(lab).join(", "));
+  if(i<8){const nxt=new Set(WAVES[i+1].flatMap(id=>id.split("-")));const ready=[...CODES.A,...CODES.B].filter(c=>!playing.has(c)&&nxt.has(c)).map(lab);if(ready.length)rest+=`<br><b style="color:var(--ball)">Warm up, you're on next:</b> ${esc(ready.join(", "))}`}
+ }else if(poStage<11){
+  const ids=poStage===9?["SF1","SF2"]:["FINAL","THIRD"],ps=PO.filter(p=>ids.includes(p.id));
+  nowT=`On court now<small>${poStage===9?"Semifinals":"Final and 3rd place"}</small>`;
+  nowH=`<div class="tvcourts" style="grid-template-columns:repeat(2,minmax(0,1fr))">${ps.map(p=>tvCard(p.id,p.label+" · Court "+p.c,...P[p.id])).join("")}</div>`;
+  if(poStage===9){nextT=`Up next<small>Medal matches</small>`;nextH=nxRow("Final · Court 1",...P.FINAL)+nxRow("3rd place · Court 2",...P.THIRD)}
+  else{nextT="Up next";nextH=`<p class="tvnote" style="font-size:1em">Awards ceremony after the final.</p>`}
+  restT="Playoff seeds";rest=esc(`A#1 ${lab(seed("A",1).code||"")||"TBD"} · A#2 ${lab(seed("A",2).code||"")||"TBD"} · B#1 ${lab(seed("B",1).code||"")||"TBD"} · B#2 ${lab(seed("B",2).code||"")||"TBD"}`);
+ }else{
+  const f=outcome("FINAL",...P.FINAL),t=outcome("THIRD",...P.THIRD);
+  nowT="Final results<small>Tournament complete · thank you for playing</small>";
+  nowH=`<div class="champ"><div><span>Champions</span><b>${esc(lab(f.w))}</b></div><div><span>Runner-up</span><b>${esc(lab(f.l))}</b></div><div><span>3rd place</span><b>${esc(lab(t.w))}</b></div></div>`;
+  nextT="Up next";nextH=`<p class="tvnote" style="font-size:1em">Awards and photos at the main court.</p>`;
+  restT="Playoff results";rest=esc(PO.map(p=>{const v=sc(p.id),[a,b]=P[p.id];return p.label+": "+lab(a.code)+" "+v.a+"–"+v.b+" "+lab(b.code)}).join(" · "));
+ }
+ $("tv-nowt").innerHTML=nowT;$("tv-now").innerHTML=nowH;$("tv-nextt").innerHTML=nextT;$("tv-next").innerHTML=nextH;$("tv-alert").innerHTML=alert;
+ $("tv-A").innerHTML=tvTable("A");$("tv-B").innerHTML=tvTable("B");
+ $("tv-clock").textContent=i>=0?"Wave "+(i+1)+" of 9":poStage===9?"Semifinals":poStage===10?"Medal matches":"Complete";
+ $("tv-prog").textContent=i>=0?`${done} of 42 round-robin games played`:poStage<11?"Playoffs":"Complete";
+ const all=[...RR.map(m=>({id:m.id,c:m.c,t1:{code:m.t1},t2:{code:m.t2},lbl:"Court "+m.c})),...PO.map(p=>({id:p.id,c:p.c,t1:P[p.id][0],t2:P[p.id][1],lbl:p.label}))].map(m=>Object.assign(m,{v:sc(m.id)})).filter(m=>m.v&&m.t1.code&&m.t2.code).sort((x,y)=>(y.v.at||0)-(x.v.at||0)).slice(0,4);
+ $("tv-last").innerHTML=all.length?all.map(m=>{const aw=m.v.a>m.v.b,w=aw?m.t1:m.t2,l=aw?m.t2:m.t1,ws=Math.max(m.v.a,m.v.b),ls=Math.min(m.v.a,m.v.b);return `<li><b>${esc(lab(w.code))}</b> beat ${esc(lab(l.code))} ${ws}–${ls} <span style="color:#8f7d6e">· ${esc(m.lbl)}</span></li>`}).join(""):`<li>No games finished yet.</li>`;
+ $("tv-restt").textContent=restT;$("tv-rest").innerHTML=rest||"Nobody";
+ $("tv-rules").innerHTML=`Games to 11, win by 2${cap()?" (cap "+cap()+")":""}. Win = 2 standings points. Top 2 per bracket reach the semifinals: A#1 vs B#2, B#1 vs A#2.${po11()?" <b style=\"color:var(--ball)\">Playoffs: first to 11 wins, no win by 2.</b>":""}`;
 }
 function render(){
  const a=document.activeElement,fid=a&&a.id,sel=a&&a.selectionStart!=null?[a.selectionStart,a.selectionEnd]:null;
  renderCourts();renderSchedule();renderStandings();renderPlayoffs();renderSet();
  if(!(fid&&fid.startsWith("n-")))renderTeams();
+ renderTV();
  if(fid){const e=$(fid);if(e&&e!==document.activeElement){e.focus({preventScroll:true});if(sel)try{e.setSelectionRange(...sel)}catch(x){}}}
 }
 function setSync(cls,txt){const p=$("sync");p.className="pill "+cls;p.lastElementChild.textContent=txt}
 function denied(e){if(e&&e.code==="invalid_argument"){ro=true;setSync("warn","View only");render();return true}return false}
 async function saveScore(id){
- const d=drafts[id];if(!d||check(d.a,d.b))return;
- const v={a:+d.a,b:+d.b};delete drafts[id];S.scores[id]=v;persist();render();
+ const d=drafts[id];if(!d||check(d.a,d.b,id))return;
+ const v={a:+d.a,b:+d.b,at:Date.now()};delete drafts[id];S.scores[id]=v;persist();render();
  if(db)try{await db.doc("matches/"+id).set({a:v.a,b:v.b,at:Date.now()})}catch(e){if(!denied(e))setSync("warn","Not saved: check connection")}
 }
 async function clearScore(id){
@@ -357,7 +516,7 @@ async function saveName(c,v){
  v=v.trim().slice(0,60);if((S.names[c]||"")===v)return;S.names[c]=v;persist();render();
  if(db)try{await db.doc("teams/"+c).set({name:v})}catch(e){denied(e)}
 }
-async function saveSet(){persist();render();if(db)try{await db.doc("config/event").set({event:S.set.event,start:S.set.start,cap:cap()})}catch(e){denied(e)}}
+async function saveSet(){persist();render();if(db)try{await db.doc("config/event").set({event:S.set.event,start:S.set.start,cap:cap(),po:po11()?"11":"2"})}catch(e){denied(e)}}
 document.addEventListener("input",e=>{
  const t=e.target;if(!t.dataset||!t.dataset.id)return;
  t.value=t.value.replace(/\D/g,"").slice(0,2);
@@ -373,12 +532,16 @@ if(!org&&(t.dataset.name||t.id.startsWith("f-")))return;
  else if(t.id==="f-event"){S.set.event=t.value.trim().slice(0,60);saveSet()}
  else if(t.id==="f-start"){S.set.start=t.value;saveSet()}
  else if(t.id==="f-cap"){S.set.cap=+t.value;saveSet()}
+ else if(t.id==="f-po"){S.set.po=t.value==="11"?"11":"2";saveSet()}
 });
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.save)saveScore(b.dataset.save);
  else if(b.dataset.clear)clearScore(b.dataset.clear);
  else if(b.dataset.court!=null){court=+b.dataset.court;render()}
+ else if(b.id==="b-tv"){const u=location.href.split("#")[0]+"#display";let w=null;if(mode!=="live")try{w=window.open(u,"pb-display","popup,width=1600,height=900")}catch(x){}if(!w)location.hash="#display"}
+ else if(b.id==="b-exit"){if(document.fullscreenElement)document.exitFullscreen();if(window.opener&&window.name==="pb-display")window.close();else location.hash="#schedule"}
+ else if(b.id==="b-fs"){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{})}
  else if(b.dataset.go){const id=b.dataset.go,isPo=PO.some(p=>p.id===id);location.hash=isPo?"#playoffs":"#schedule";show();if(!isPo&&court){court=0;render()}const r=$("m-"+id);if(r){r.scrollIntoView({block:"center"});const i=$("i-"+id+"-a");if(i&&!i.disabled)i.focus({preventScroll:true})}}
  else if(b.id==="b-copy"){const P=poTeams(),lines=["match,wave,court,team1,names1,score1,team2,names2,score2"];
   RR.forEach(m=>{const v=sc(m.id);lines.push([m.id,m.w+1,m.c,m.t1,nm(m.t1),v?v.a:"",m.t2,nm(m.t2),v?v.b:""].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(","))});
@@ -391,8 +554,10 @@ document.addEventListener("click",e=>{
  }
 });
 const VIEWS=["schedule","standings","playoffs","teams","rules"];
-function show(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:"schedule";VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});document.querySelectorAll("#nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+v))}
+function show(){const h=location.hash.slice(1),tv=h==="display";document.body.classList.toggle("tv",tv);document.title=tv?"Display · "+(S.set.event||"Pickleball tournament"):"Pickleball Tally Board";if(tv){renderTV();return}const v=VIEWS.includes(h)?h:"schedule";VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});document.querySelectorAll("#nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+v))}
 window.addEventListener("hashchange",show);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("tv")&&!document.fullscreenElement)location.hash="#schedule"});
+window.addEventListener("storage",e=>{if(e.key!==LS||mode==="live")return;try{const v=JSON.parse(e.newValue||"null");if(v&&typeof v==="object"){S={names:v.names||{},scores:v.scores||{},set:Object.assign({event:"",start:"",cap:0,po:"2"},v.set||{})};render()}}catch(x){}});
 show();setSync("","Saved on this device");render();
 (async()=>{
  try{db=window.claude&&window.claude.use?await window.claude.use("db"):null}catch(e){db=null}
@@ -401,9 +566,9 @@ show();setSync("","Saved on this device");render();
  try{const u=await window.claude.use("user");if(u&&u.canEdit){const e=await u.canEdit();if(e===false){org=false;render()}}}catch(x){}
  const tm=setTimeout(()=>setSync("warn","Can't reach live scores yet"),10000);
  const fail=e=>{clearTimeout(tm);setSync("warn","Live sync stopped: reload")};
- db.collection("matches").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const v=d.data();if(v&&Number.isFinite(v.a)&&Number.isFinite(v.b))o[d.id]={a:v.a,b:v.b}});S.scores=o;persist();if(!s.metadata.fromCache){clearTimeout(tm);if(!ro)setSync("live","Live · all devices")}render()},fail);
+ db.collection("matches").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const v=d.data();if(v&&Number.isFinite(v.a)&&Number.isFinite(v.b))o[d.id]={a:v.a,b:v.b,at:+v.at||0}});S.scores=o;persist();if(!s.metadata.fromCache){clearTimeout(tm);if(!ro)setSync("live","Live · all devices")}render()},fail);
  db.collection("teams").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const v=d.data();if(v&&typeof v.name==="string")o[d.id]=v.name.slice(0,60)});S.names=o;persist();render()},fail);
- db.doc("config/event").onSnapshot(d=>{const v=d.exists?d.data():null;if(v){S.set={event:typeof v.event==="string"?v.event.slice(0,60):"",start:typeof v.start==="string"?v.start:"",cap:[0,13,15].includes(v.cap)?v.cap:0};persist();render()}},fail);
+ db.doc("config/event").onSnapshot(d=>{const v=d.exists?d.data():null;if(v){S.set={event:typeof v.event==="string"?v.event.slice(0,60):"",start:typeof v.start==="string"?v.start:"",cap:[0,13,15].includes(v.cap)?v.cap:0,po:v.po==="11"?"11":"2"};persist();render()}},fail);
 })();
 }
 </script>
