@@ -226,7 +226,7 @@ body.tv #tv{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:1.8
 <header class="top">
  <div class="wrap">
   <div class="head">
-   <div class="brand"><img class="logo" src="logo.png" width="480" height="480" alt="Dinkin Park Pickleball Club logo"><div><p class="org-by">Organized by <b>Dinkin Park Pickleball Club</b></p><h1 id="evt">Pickleball tally board</h1><p id="fmt">2 brackets of 7 · single round robin · 5 courts · 11 points, win by 2</p></div></div>
+   <div class="brand"><img class="logo" src="logo.png" width="480" height="480" alt="Dinkin Park Pickleball Club logo"><div><p class="org-by">Organized by <b>Dinkin Park Pickleball Club</b></p><h1 id="evt">Pickleball tally board</h1><p id="fmt">2 brackets of 7 · single round robin · 5 courts · first to 11 · playoffs win by 2</p></div></div>
    <div class="headr"><button class="tvbtn" id="b-tv" type="button">Open display screen ↗</button><span class="pill" id="sync"><i></i><span>Connecting…</span></span></div>
   </div>
   <div class="nowh"><h3 id="nowt">On court now</h3><span id="prog"></span></div>
@@ -260,13 +260,13 @@ body.tv #tv{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:1.8
    <div>
     <h2>Rules &amp; point system</h2>
     <ul>
-     <li><b>Game:</b> one game to 11, win by 2. Switch sides at 6. An optional hard cap at 13 or 15 keeps waves on time.</li>
+     <li id="r-po"></li>
+     <li><b>Semifinals, final and 3rd place:</b> one game to 11, win by 2. Switch sides at 6. An optional hard cap at 13 or 15 keeps games on time.</li>
      <li><b>BYE:</b> each pairing sits out one round in its bracket and plays 6 matches.</li>
      <li><b>Standings:</b> 2 points per win, 0 per loss.</li>
      <li><b>Tie-breakers:</b> head-to-head, then point differential, then total points scored, then a one-game tie-breaker to 7.</li>
      <li><b>Rest:</b> allow 5 minutes if a pairing finishes one wave and is due on court in the next.</li>
      <li><b>Playoffs:</b> A#1 vs B#2 and B#1 vs A#2, then the final and a 3rd place match.</li>
-     <li id="r-po"></li>
     </ul>
    </div>
    <div>
@@ -274,10 +274,10 @@ body.tv #tv{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:1.8
     <div class="form">
      <label for="f-event">Tournament name<input class="t" id="f-event" maxlength="60" placeholder="Pickleball tally board"></label>
      <label for="f-start">First serve <span>Clock time of wave 1. Leave empty to show times from 0:00.</span><input class="t" id="f-start" type="time"></label>
-     <label for="f-cap">Hard cap <span>Score at which the game ends even without a 2-point lead.</span>
+     <label for="f-cap">Hard cap <span>For win-by-2 games: the score at which the game ends even without a 2-point lead.</span>
       <select id="f-cap"><option value="0">No cap (win by 2)</option><option value="13">Cap at 13</option><option value="15">Cap at 15</option></select></label>
-     <label for="f-po">Playoff scoring <span>Semifinals, final and 3rd place match. Set this before the playoffs start: changing it later hides playoff scores that no longer fit the rule.</span>
-      <select id="f-po"><option value="2">To 11, win by 2 (same as round robin)</option><option value="11">First to 11 wins (no win by 2)</option></select></label>
+     <label for="f-po">Elimination round scoring <span>Round robin games only. Semifinals, final and 3rd place are always to 11, win by 2. Set this before play starts: changing it later hides scores that no longer fit the rule.</span>
+      <select id="f-po"><option value="11">First to 11 wins (no win by 2)</option><option value="2">To 11, win by 2</option></select></label>
      <div class="bar"><button class="btn" id="b-copy" type="button">Copy results (CSV)</button><span class="ok" id="copied"></span></div>
      <div class="bar org"><button class="btn ghost" id="b-clear" type="button">Clear all scores</button></div>
      <p class="note" id="setnote" hidden>Only the organizer can change the setup and team names.</p>
@@ -311,7 +311,7 @@ const CODES={A:[1,2,3,4,5,6,7].map(n=>"A"+n),B:[1,2,3,4,5,6,7].map(n=>"B"+n)};
 const RR=[];WAVES.forEach((w,i)=>w.forEach((id,c)=>{const [t1,t2]=id.split("-");RR.push({id,w:i,c:c+1,t1,t2,br:id[0]})}));
 const PO=[{id:"SF1",w:9,c:1,label:"Semifinal 1",t:140,d:15},{id:"SF2",w:9,c:2,label:"Semifinal 2",t:140,d:15},{id:"FINAL",w:10,c:1,label:"Championship final",t:155,d:20},{id:"THIRD",w:10,c:2,label:"3rd place match",t:155,d:20}];
 const LS="pb-tally-v1";
-let S={names:{},scores:{},set:{event:"",start:"",cap:0,po:"2"}};
+let S={names:{},scores:{},set:{event:"",start:"",cap:0,rr:"11"}};
 const drafts={};let db=null,mode="local",ro=false,org=true,court=0,clearArm=0;
 try{const v=JSON.parse(localStorage.getItem(LS)||"null");if(v&&typeof v==="object")S={names:v.names||{},scores:v.scores||{},set:Object.assign(S.set,v.set||{})}}catch(e){}
 const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
@@ -321,13 +321,13 @@ const nm=c=>c?(S.names[c]||""):"";
 const lab=c=>nm(c)||c;
 const cap=()=>+S.set.cap||0;
 const isPO=id=>PO.some(p=>p.id===id);
-const po11=()=>S.set.po==="11";
+const rr11=()=>S.set.rr!=="2";
 function check(a,b,id){
  if(a===""||b==="")return "Enter both scores";
  a=+a;b=+b;if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<0)return "Scores are whole numbers";
  if(a===b)return "A game can't end tied";
  const w=Math.max(a,b),l=Math.min(a,b),k=cap();
- if(id&&isPO(id)&&po11())return w===11?"":"Playoffs are first to 11: the winner's score is 11";
+ if(id&&!isPO(id)&&rr11())return w===11?"":"Elimination round is first to 11: the winner's score is 11";
  if(k&&w>k)return "Cap is "+k+": the winner can't pass "+k;
  if(k&&w===k)return "";
  if(w<11)return "Winner needs at least 11";
@@ -429,10 +429,10 @@ function renderSet(){
  ["f-event","f-start","f-cap","f-po"].forEach(i=>$(i).disabled=!org||ro);document.querySelectorAll(".org").forEach(e=>e.hidden=!org);$("setnote").hidden=org;
  $("teamnote").textContent=org?"Enter the registered players for each pairing before play starts. Names save when you leave the field and appear on every court, schedule row and standings line.":"Team names are entered by the organizer.";
  if(document.activeElement?.id!=="f-event")$("f-event").value=S.set.event||"";
- $("f-start").value=S.set.start||"";$("f-cap").value=String(cap());$("f-po").value=po11()?"11":"2";
- $("r-po").innerHTML=po11()?"<b>Playoff games:</b> first to 11 wins. No win by 2: 11–10 ends the game.":"<b>Playoff games:</b> to 11, win by 2, same as the round robin.";
+ $("f-start").value=S.set.start||"";$("f-cap").value=String(cap());$("f-po").value=rr11()?"11":"2";
+ $("r-po").innerHTML=rr11()?"<b>Elimination round:</b> one game, first to 11 wins. No win by 2: 11–10 ends the game. Switch sides at 6.":"<b>Elimination round:</b> one game to 11, win by 2. Switch sides at 6.";
  $("evt").textContent=S.set.event||"Pickleball tally board";
- $("fmt").textContent="2 brackets of 7 · single round robin · 5 courts · 11 points, win by 2"+(cap()?" (cap "+cap()+")":"")+(po11()?" · playoffs first to 11":"");
+ $("fmt").textContent="2 brackets of 7 · single round robin · 5 courts · "+(rr11()?"first to 11":"11 points, win by 2")+" · playoffs win by 2"+(cap()?" (cap "+cap()+")":"");
 }
 function tvCard(id,label,t1,t2){
  if(!id)return `<div class="tvc open">${esc(label)}<br>Open for warm-up</div>`;
@@ -492,7 +492,7 @@ function renderTV(){
  const all=[...RR.map(m=>({id:m.id,c:m.c,t1:{code:m.t1},t2:{code:m.t2},lbl:"Court "+m.c})),...PO.map(p=>({id:p.id,c:p.c,t1:P[p.id][0],t2:P[p.id][1],lbl:p.label}))].map(m=>Object.assign(m,{v:sc(m.id)})).filter(m=>m.v&&m.t1.code&&m.t2.code).sort((x,y)=>(y.v.at||0)-(x.v.at||0)).slice(0,4);
  $("tv-last").innerHTML=all.length?all.map(m=>{const aw=m.v.a>m.v.b,w=aw?m.t1:m.t2,l=aw?m.t2:m.t1,ws=Math.max(m.v.a,m.v.b),ls=Math.min(m.v.a,m.v.b);return `<li><b>${esc(lab(w.code))}</b> beat ${esc(lab(l.code))} ${ws}–${ls} <span style="color:#8f7d6e">· ${esc(m.lbl)}</span></li>`}).join(""):`<li>No games finished yet.</li>`;
  $("tv-restt").textContent=restT;$("tv-rest").innerHTML=rest||"Nobody";
- $("tv-rules").innerHTML=`Games to 11, win by 2${cap()?" (cap "+cap()+")":""}. Win = 2 standings points. Top 2 per bracket reach the semifinals: A#1 vs B#2, B#1 vs A#2.${po11()?" <b style=\"color:var(--ball)\">Playoffs: first to 11 wins, no win by 2.</b>":""}`;
+ $("tv-rules").innerHTML=`${rr11()?"<b style=\"color:var(--ball)\">Elimination round: first to 11 wins, no win by 2.</b>":"Elimination round: to 11, win by 2."} Win = 2 standings points. Top 2 per bracket reach the semifinals: A#1 vs B#2, B#1 vs A#2. <b style="color:#fff">Semifinals and finals: to 11, win by 2${cap()?" (cap "+cap()+")":""}.</b>`;
 }
 function render(){
  const a=document.activeElement,fid=a&&a.id,sel=a&&a.selectionStart!=null?[a.selectionStart,a.selectionEnd]:null;
@@ -516,7 +516,7 @@ async function saveName(c,v){
  v=v.trim().slice(0,60);if((S.names[c]||"")===v)return;S.names[c]=v;persist();render();
  if(db)try{await db.doc("teams/"+c).set({name:v})}catch(e){denied(e)}
 }
-async function saveSet(){persist();render();if(db)try{await db.doc("config/event").set({event:S.set.event,start:S.set.start,cap:cap(),po:po11()?"11":"2"})}catch(e){denied(e)}}
+async function saveSet(){persist();render();if(db)try{await db.doc("config/event").set({event:S.set.event,start:S.set.start,cap:cap(),rr:rr11()?"11":"2"})}catch(e){denied(e)}}
 document.addEventListener("input",e=>{
  const t=e.target;if(!t.dataset||!t.dataset.id)return;
  t.value=t.value.replace(/\D/g,"").slice(0,2);
@@ -532,7 +532,7 @@ if(!org&&(t.dataset.name||t.id.startsWith("f-")))return;
  else if(t.id==="f-event"){S.set.event=t.value.trim().slice(0,60);saveSet()}
  else if(t.id==="f-start"){S.set.start=t.value;saveSet()}
  else if(t.id==="f-cap"){S.set.cap=+t.value;saveSet()}
- else if(t.id==="f-po"){S.set.po=t.value==="11"?"11":"2";saveSet()}
+ else if(t.id==="f-po"){S.set.rr=t.value==="2"?"2":"11";saveSet()}
 });
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
@@ -557,7 +557,7 @@ const VIEWS=["schedule","standings","playoffs","teams","rules"];
 function show(){const h=location.hash.slice(1),tv=h==="display";document.body.classList.toggle("tv",tv);document.title=tv?"Display · "+(S.set.event||"Pickleball tournament"):"Pickleball Tally Board";if(tv){renderTV();return}const v=VIEWS.includes(h)?h:"schedule";VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v});document.querySelectorAll("#nav a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+v))}
 window.addEventListener("hashchange",show);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("tv")&&!document.fullscreenElement)location.hash="#schedule"});
-window.addEventListener("storage",e=>{if(e.key!==LS||mode==="live")return;try{const v=JSON.parse(e.newValue||"null");if(v&&typeof v==="object"){S={names:v.names||{},scores:v.scores||{},set:Object.assign({event:"",start:"",cap:0,po:"2"},v.set||{})};render()}}catch(x){}});
+window.addEventListener("storage",e=>{if(e.key!==LS||mode==="live")return;try{const v=JSON.parse(e.newValue||"null");if(v&&typeof v==="object"){S={names:v.names||{},scores:v.scores||{},set:Object.assign({event:"",start:"",cap:0,rr:"11"},v.set||{})};render()}}catch(x){}});
 show();setSync("","Saved on this device");render();
 (async()=>{
  try{db=window.claude&&window.claude.use?await window.claude.use("db"):null}catch(e){db=null}
@@ -568,7 +568,7 @@ show();setSync("","Saved on this device");render();
  const fail=e=>{clearTimeout(tm);setSync("warn","Live sync stopped: reload")};
  db.collection("matches").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const v=d.data();if(v&&Number.isFinite(v.a)&&Number.isFinite(v.b))o[d.id]={a:v.a,b:v.b,at:+v.at||0}});S.scores=o;persist();if(!s.metadata.fromCache){clearTimeout(tm);if(!ro)setSync("live","Live · all devices")}render()},fail);
  db.collection("teams").onSnapshot(s=>{const o={};s.docs.forEach(d=>{const v=d.data();if(v&&typeof v.name==="string")o[d.id]=v.name.slice(0,60)});S.names=o;persist();render()},fail);
- db.doc("config/event").onSnapshot(d=>{const v=d.exists?d.data():null;if(v){S.set={event:typeof v.event==="string"?v.event.slice(0,60):"",start:typeof v.start==="string"?v.start:"",cap:[0,13,15].includes(v.cap)?v.cap:0,po:v.po==="11"?"11":"2"};persist();render()}},fail);
+ db.doc("config/event").onSnapshot(d=>{const v=d.exists?d.data():null;if(v){S.set={event:typeof v.event==="string"?v.event.slice(0,60):"",start:typeof v.start==="string"?v.start:"",cap:[0,13,15].includes(v.cap)?v.cap:0,rr:v.rr==="2"?"2":"11"};persist();render()}},fail);
 })();
 }
 </script>
